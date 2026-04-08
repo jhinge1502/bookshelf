@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { supabase } from "@/lib/supabase";
+import { getSupabase } from "@/lib/supabase";
 import BookModal from "./components/BookModal";
 
 interface Favorite {
@@ -21,7 +21,7 @@ export default function HomePage() {
 
   useEffect(() => {
     async function fetchBooks() {
-      const { data } = await supabase
+      const { data } = await getSupabase()
         .from("favorites")
         .select("*")
         .order("created_at", { ascending: false });

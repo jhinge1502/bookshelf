@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, SupabaseClient } from "@supabase/supabase-js";
 import { useAuth } from "@clerk/nextjs";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -13,5 +13,11 @@ export function useSupabase() {
   });
 }
 
-// Public client — use for unauthenticated reads (e.g. homepage bookshelf)
-export const supabase = createClient(supabaseUrl, supabaseKey);
+// Public client — lazy singleton to avoid crashing during static prerendering
+let _supabase: SupabaseClient | null = null;
+export function getSupabase() {
+  if (!_supabase) {
+    _supabase = createClient(supabaseUrl, supabaseKey);
+  }
+  return _supabase;
+}
